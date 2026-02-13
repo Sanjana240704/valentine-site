@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine Papa ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap');
+
+body{
+margin:0;
+font-family:Arial;
+background:#efe4d6;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+transition:0.5s;
+}
+
+.card{
+background:#f6a9b8;
+padding:35px;
+border-radius:20px;
+text-align:center;
+width:90%;
+max-width:420px;
+box-shadow:0px 10px 25px rgba(0,0,0,0.25);
+animation:fade 0.4s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(0.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+img{width:150px;margin-bottom:15px;}
+
+.memory-img{
+width:100%;
+border-radius:15px;
+animation:zoom 0.6s;
+}
+
+@keyframes zoom{
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+font-size:16px;
+margin:6px;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{transform:scale(1.1);}
+.yes{background:red;color:white;}
+.no{background:red;color:white;}
+
+.petal{
+position:absolute;
+top:-20px;
+width:10px;
+height:10px;
+background:pink;
+border-radius:50%;
+opacity:0.7;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+.heart{
+position:absolute;
+font-size:18px;
+animation:float 4s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+.letter-container{
+background:#f6a9b8;
+padding:20px;
+border-radius:18px;
+}
+
+.letter-box{
+background:#f3efd6;
+padding:20px;
+border-radius:10px;
+text-align:left;
+line-height:1.7;
+box-shadow:0px 6px 18px rgba(0,0,0,0.15);
+font-family:'Dancing Script',cursive;
+min-height:150px;
+
+}
+
+.envelope{
+font-size:60px;
+animation:pop 0.6s;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="box"></div>
+
+<script>
+let box=document.getElementById("box");
+
+/* petals */
+for(let i=0;i<18;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(p);
+}
+
+/* hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),4000);
+},600);
+
+showFirst();
+
+/* PAGE 1 */
+function showFirst(){
+document.body.style.background="#efe4d6";
+box.innerHTML=`
+<img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTU2Y255bnBva3YybTR3enhubTF1cXo3NTh4aGUweGN6MWQ5ZWljaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Ie4CIIvQS0bk3zwZlM/giphy.gif"><h2>Will you be mine 🥺?</h2>
+<p>A small surprise for you ❤️</p>
+<button class="yes" onclick="yesClick()">YES</button>
+<button class="no" onclick="showSecond()">NO</button>`;
+}
+
+/* PAGE 2 */
+function showSecond(){
+box.innerHTML=`
+<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG9zMXhlc3FneWN0eHVpeTR0cnp3cGNtdXBtdWJuODEyc3N0MHJjdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Pzem9XXwk8Z49jcidy/giphy.gif">
+<h2>NODU SUMNE KOPA BARSBEDA 😤</h2>
+<button class="yes" style="font-size:22px;padding:15px 35px;" onclick="yesClick()">YES</button>
+<button class="no" onclick="showThird()">NO</button>`;
+}
+
+/* PAGE 3 */
+function showThird(){
+box.innerHTML=`
+<img src="https://media.giphy.com/media/11tTNkNy1SdXGg/giphy.gif">
+<h2>MUCHKONDU YES CLICK MADU 😡</h2>
+<button class="yes" style="font-size:30px;padding:20px 50px;" onclick="yesClick()">YES</button>
+<button class="no" onclick="runNo()">NO</button>`;
+}
+
+function runNo(){
+let btn=document.querySelector(".no");
+btn.style.position="absolute";
+btn.style.top=Math.random()*300+"px";
+btn.style.left=Math.random()*300+"px";
+}
+
+/* VALENTINE PAGE */
+function yesClick(){
+document.body.style.background="#ffd6e0";
+box.innerHTML=`
+<h2>Happy Valentines Day Papa 💍</h2>
+<img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmxiZmI0Y2s3NnFyNTJicGMyazlsY2VxdDVmcHd0ajVqdDBzZjdkMCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/IzXiddo2twMmdmU8Lv/giphy.gif" />
+<p>Every second with you is a celebration ❤️</p>
+<button class="yes" onclick="giftPage()">OPEN GIFTS 🎁</button>`;
+}
+
+/* GIFT PAGE */
+function giftPage(){
+document.body.style.background="#ffe0eb";
+box.innerHTML=`
+<img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnJqMG96bzB0bDdqbTU4d21xbmJ4a3p2eWQ3NGNibW81aGV1dXluNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/KmxmoHUGPDjfQXqGgv/giphy.gif" style="width:200px;">
+<h2>Choose Your Gift 🎁</h2>
+<button class="yes" onclick="loveLetter()">💌 Love Letter</button>
+<button class="yes" onclick="memoryPage()">📸 Memories</button>
+<button class="yes" onclick="quiz1()">🧠 Love Quiz</button>`;
+}
+
+/* LOVE LETTER */
+function loveLetter(){
+document.body.style.background="#efe4d6";
+box.innerHTML=`
+<div class="letter-container">
+<div class="envelope">💌</div>
+<h2>A Letter For You 🥺</h2>
+<div class="letter-box" id="typingText"></div>
+<button class="yes" onclick="giftPage()">⬅ BACK</button>
+</div>
+`;
+typeLetter();
+}
+
+function typeLetter(){
+let text=`Hi Papa🫶,
+
+Thank you for everything my love. I want to hold your hands through every
+season of life. You are my home. My life and I love you
+so much 🫂 Be the same as you are and I am sorry for irritating you.
+No one can replace you from my heart, you will always be my No.1.
+
+Forever yours Bangara❤️love you so much....`;
+
+let i=0;
+let target=document.getElementById("typingText");
+
+function typing(){
+if(i<text.length){
+target.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,35);
+}}
+typing();
+}
+
+/* MEMORY PAGE */
+function memoryPage(){
+document.body.style.background="#fff0f5";
+box.innerHTML=`
+<img src="memory.jpg" class="memory-img">
+<h2>Our Memories 📸</h2>
+<p>Every moment with you is magical 💖</p>
+<button class="yes" onclick="giftPage()">⬅ BACK</button>`;
+}
+
+/* QUIZ 1 */
+function quiz1(){
+box.innerHTML=`
+<h2>Quiz 1 😚</h2>
+<p>Who is the absolute Boss in this relationship 🤭?</p>
+<button class="yes" onclick="quiz1Ans(true)">Always You</button>
+<button class="no" onclick="quiz1Ans(false)">Atte</button>
+<button class="no" onclick="quiz1Ans(false)">Me</button>`;
+}
+
+function quiz1Ans(correct){
+if(correct){alert("Correct my boy 😌❤️");quiz2();}
+else{alert("Oops please try again 😤");}
+}
+
+/* QUIZ 2 */
+function quiz2(){
+box.innerHTML=`
+<h2>Quiz 2 😚</h2>
+<p>Who should ask SORRY first?</p>
+<button class="yes" onclick="quiz2Ans(true)">Me</button>
+<button class="no" onclick="quiz2Ans(false)">You</button>
+<button class="no" onclick="quiz2Ans(false)">No One</button>`;
+}
+
+function quiz2Ans(correct){
+if(correct){alert("Correct my boy 😌❤️");quiz3();}
+else{alert("Oops please try again 😤");}
+}
+
+/* QUIZ 3 */
+function quiz3(){
+box.innerHTML=`
+<h2>Question Round 💭</h2>
+<p>What is something you wish I want to understand more about you😌❤️?</p>
+<textarea style="width:90%;height:80px;border-radius:10px;padding:10px;"></textarea>
+<br><br>
+<button class="yes" onclick="finalSurprise()">SUBMIT ❤️</button>`;
+}
+
+/* FINAL */
+function finalSurprise(){
+document.body.style.background="#ffd1dc";
+box.innerHTML=`
+<h2>You Are My Forever 🧿❤️</h2>
+<img src="https://www.icegif.com/wp-content/uploads/2023/09/icegif-561.gif" style="width:200px;">
+<p>Thank you for being mine.You are the best thing that has ever happened in my life. Once again Happy valentines day Papa💞</p>
+<button class="yes" onclick="showFirst()">RESTART 🔁</button>`;
+}
+</script>
+</body>
+</html>
